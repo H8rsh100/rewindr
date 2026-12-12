@@ -3,6 +3,7 @@ import type { Trace } from '../data/types.ts'
 import {
   buildLayout,
   hashString,
+  PX_PER_SEC,
   sampleY,
   stepAtMs,
   timeToX,
@@ -92,30 +93,36 @@ export function PaperCanvas({ trace, posMs, playing, powered, onSeek, onScrub }:
       ctx.fillRect(0, 0, width, height)
 
       // paper grid, scrolls under the pen
-      const minorMs = 200
       ctx.lineWidth = 1
-      for (let t = Math.floor(paperLeft / 92) * 1000; ; t += minorMs) {
-        const px = timeToX(lay, tr, t) - paperLeft
-        if (px > width + 20) break
-        if (px < -20) continue
-        const major = t % 1000 === 0
-        ctx.strokeStyle = major ? GRID_MAJOR : GRID
+      const minorPx = PX_PER_SEC / 5
+      const firstMinor = -(((paperLeft % minorPx) + minorPx) % minorPx)
+      for (let px = firstMinor; px < width; px += minorPx) {
+        ctx.strokeStyle = GRID
         ctx.beginPath()
         ctx.moveTo(Math.round(px) + 0.5, 0)
         ctx.lineTo(Math.round(px) + 0.5, height)
         ctx.stroke()
-        if (major) {
-          const sec = Math.round(t / 1000)
-          ctx.fillStyle = 'rgba(74, 84, 70, 0.75)'
-          ctx.font = MONO_SM
-          ctx.textAlign = 'left'
-          ctx.fillText(String(sec).padStart(2, '0') + 's', px + 4, height - 7)
-          ctx.strokeStyle = 'rgba(104, 124, 96, 0.5)'
-          ctx.beginPath()
-          ctx.moveTo(Math.round(px) + 0.5, 0)
-          ctx.lineTo(Math.round(px) + 0.5, 8)
-          ctx.stroke()
-        }
+      }
+
+      const firstSec = Math.max(0, Math.floor(paperLeft / PX_PER_SEC) - 1)
+      const lastSec = Math.ceil((paperLeft + width) / PX_PER_SEC) + 1
+      for (let sec = firstSec; sec <= lastSec; sec += 1) {
+        const px = timeToX(lay, tr, sec * 1000) - paperLeft
+        if (px < -4 || px > width + 4) continue
+        ctx.strokeStyle = GRID_MAJOR
+        ctx.beginPath()
+        ctx.moveTo(Math.round(px) + 0.5, 0)
+        ctx.lineTo(Math.round(px) + 0.5, height)
+        ctx.stroke()
+        ctx.fillStyle = 'rgba(74, 84, 70, 0.75)'
+        ctx.font = MONO_SM
+        ctx.textAlign = 'left'
+        ctx.fillText(String(sec).padStart(2, '0') + 's', px + 4, height - 7)
+        ctx.strokeStyle = 'rgba(104, 124, 96, 0.5)'
+        ctx.beginPath()
+        ctx.moveTo(Math.round(px) + 0.5, 0)
+        ctx.lineTo(Math.round(px) + 0.5, 8)
+        ctx.stroke()
       }
       for (let y = baseY % 22; y < height; y += 22) {
         const major = Math.round((y - (baseY % 22)) / 22) % 5 === 0
@@ -194,7 +201,11 @@ export function PaperCanvas({ trace, posMs, playing, powered, onSeek, onScrub }:
         ctx.restore()
       })
 
-      // loop ghosts: identical calls that came before
+      // loop ghosts: identical calls that came before, also clipped at the pen
+      ctx.save()
+      ctx.beginPath()
+      ctx.rect(0, 0, penX + 0.5, height)
+      ctx.clip()
       tr.steps.forEach((step, index) => {
         if (step.type !== 'tool_call' || !step.tool) return
         const previous = tr.steps.findIndex(
@@ -231,6 +242,7 @@ export function PaperCanvas({ trace, posMs, playing, powered, onSeek, onScrub }:
         ctx.fillText('x' + tally, gx + 13, gy + 0.5)
         ctx.restore()
       })
+      ctx.restore()
 
       // ink, clipped at the pen
       ctx.save()
