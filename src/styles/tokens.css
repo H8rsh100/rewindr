@@ -1,0 +1,56 @@
+:root {
+  /* Surface */
+  --paper: #e6ece2;
+  --paper-hi: #eef2ea;
+  --paper-lo: #dbe3d7;
+  --grid: #b9c7b6;
+
+  /* Ink */
+  --ink: #141713;
+  --ink-80: #2a2f29;
+  --ink-60: #4a5248;
+  --ink-35: #79836f22;
+
+  /* Signal */
+  --accent: #ff4f00;
+
+  /* Rules */
+  --rule: #141713;
+  --rule-soft: #14171333;
+  --rule-hair: #1417131f;
+
+  /* Type */
+  --font-display: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'Martian Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  --step--1: 0.6875rem;
+  --step-0: 0.8125rem;
+  --step-1: 0.9375rem;
+  --step-2: 1.125rem;
+  --step-3: 1.5rem;
+  --step-4: 2rem;
+
+  --track-wide: 0.16em;
+  --track-mid: 0.08em;
+
+  /* Geometry */
+  --pad: 20px;
+  --pad-sm: 12px;
+  --top-h: 66px;
+  --deck-h: 138px;
+  --inspector-w: 352px;
+
+  /* Motion */
+  --ease-instrument: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --press: translateY(2px);
+
+  --shadow-lift: 3px 3px 0 #141713;
+}
+
+@media (max-width: 900px) {
+  :root {
+    --pad: 14px;
+    --top-h: auto;
+    --deck-h: auto;
+  }
+}
