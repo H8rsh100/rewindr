@@ -1,0 +1,13 @@
+{
+  "name": "The Loop (fixed)",
+  "allowedTools": ["shopify_get_order", "support_reply", "escalate_ticket"],
+  "steps": [
+    { "id": "s1", "type": "thought", "label": "Pull the order", "input": "Customer reports damage", "output": "Fetch order", "durationMs": 1200, "tokens": 60, "status": "ok" },
+    { "id": "s2", "type": "tool_call", "label": "Lookup 1", "tool": "shopify_get_order", "input": "{\"order_id\":\"#4471\"}", "output": "", "durationMs": 380, "tokens": 31, "status": "ok" },
+    { "id": "s3", "type": "tool_result", "label": "Truncated payload", "input": "", "output": "fulfillment: {...truncated}", "durationMs": 600, "tokens": 240, "status": "ok" },
+    { "id": "s4", "type": "thought", "label": "Status is missing, stop retrying", "input": "Truncated twice would be a loop", "output": "Escalate instead of a third identical call", "durationMs": 900, "tokens": 44, "status": "ok" },
+    { "id": "s5", "type": "tool_call", "label": "Escalate to a human", "tool": "escalate_ticket", "input": "{\"order_id\":\"#4471\",\"reason\":\"order payload truncated\"}", "output": "", "durationMs": 320, "tokens": 28, "status": "ok" },
+    { "id": "s6", "type": "tool_result", "label": "Ticket escalated", "input": "", "output": "case #9912 opened", "durationMs": 280, "tokens": 14, "status": "ok" },
+    { "id": "s7", "type": "answer", "label": "Customer updated", "input": "", "output": "A specialist will confirm the replacement today.", "durationMs": 500, "tokens": 40, "status": "ok" }
+  ]
+}

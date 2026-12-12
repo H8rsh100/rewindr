@@ -1,0 +1,13 @@
+{
+  "name": "The Loop",
+  "allowedTools": ["shopify_get_order", "support_reply"],
+  "steps": [
+    { "id": "s1", "type": "thought", "label": "Pull the order", "input": "Customer reports damage", "output": "Fetch order", "durationMs": 1200, "tokens": 60, "status": "ok" },
+    { "id": "s2", "type": "tool_call", "label": "Lookup 1", "tool": "shopify_get_order", "input": "{\"order_id\":\"#4471\"}", "output": "", "durationMs": 380, "tokens": 31, "status": "ok" },
+    { "id": "s3", "type": "tool_result", "label": "Truncated payload", "input": "", "output": "fulfillment: {...truncated}", "durationMs": 600, "tokens": 240, "status": "ok" },
+    { "id": "s4", "type": "tool_call", "label": "Lookup 2", "tool": "shopify_get_order", "input": "{\"order_id\":\"#4471\"}", "output": "", "durationMs": 380, "tokens": 31, "status": "ok" },
+    { "id": "s5", "type": "tool_result", "label": "Same payload", "input": "", "output": "fulfillment: {...truncated}", "durationMs": 600, "tokens": 240, "status": "ok" },
+    { "id": "s6", "type": "tool_call", "label": "Lookup 3", "tool": "shopify_get_order", "input": "{\"order_id\":\"#4471\"}", "output": "", "durationMs": 380, "tokens": 31, "status": "failed", "failure": "loop" },
+    { "id": "s7", "type": "error", "label": "Budget exhausted", "input": "", "output": "Run halted", "durationMs": 240, "tokens": 0, "status": "ok" }
+  ]
+}
