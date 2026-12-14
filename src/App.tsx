@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { parseTraceJson } from './data/parse.ts'
+import { parseTrace } from './data/parse.ts'
+import { importOpencode, looksLikeOpencode } from './lib/opencode.ts'
 import { SAMPLES, sampleById } from './data/samples.ts'
 import { FAILURE_LABEL, STEP_TYPE_LABEL, type Trace } from './data/types.ts'
 import { buildLayout, stepAtMs } from './lib/engine.ts'
@@ -201,14 +202,34 @@ export function App() {
 
   const onFile = async (file: File) => {
     const text = await file.text()
-    const result = parseTraceJson(text)
-    if (!result.ok) {
-      flash(result.errors[0] ?? 'Trace rejected', true)
+    let raw: unknown
+    try {
+      raw = JSON.parse(text)
+    } catch {
+      flash('File is not valid JSON.', true)
       return
     }
-    setCustom(result.trace)
-    setSampleId('custom')
-    flash('Loaded ' + result.trace.name)
+
+    const result = parseTrace(raw)
+    if (result.ok) {
+      setCustom(result.trace)
+      setSampleId('custom')
+      flash('Loaded ' + result.trace.name)
+      return
+    }
+
+    if (looksLikeOpencode(raw)) {
+      const trace = importOpencode(raw)
+      setCustom(trace)
+      setSampleId('custom')
+      const loops = trace.steps.filter((step) => step.failure === 'loop').length
+      flash(
+        'Imported ' + trace.steps.length + ' steps' + (loops > 0 ? ', loop found' : '') + '. Secrets masked.',
+      )
+      return
+    }
+
+    flash(result.errors[0] ?? 'Trace rejected', true)
   }
 
   const selectSample = (id: string) => {
