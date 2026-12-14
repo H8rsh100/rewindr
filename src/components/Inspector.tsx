@@ -78,6 +78,17 @@ export function Inspector({ trace, index, onMakeTest }: Props) {
         </div>
       ) : null}
 
+      <div className="inspector__meta" aria-hidden="true">
+        <hr className="rule-dashed" />
+        <div className="inspector__meta-row">
+          <span>WINDOW {formatSeconds(trace.steps.reduce((sum, s) => sum + s.durationMs, 0))}</span>
+          <span>RATE {trace.steps.filter((s) => s.type === 'tool_call').length} CALLS</span>
+          <span>SRC FR-01</span>
+        </div>
+        <div className="inspector__barcode" />
+        <p className="inspector__serial">RWD-09 · {trace.name.toUpperCase()} · {String(trace.steps.length).padStart(2, '0')} STEPS</p>
+      </div>
+
       <div className="inspector__foot">
         <span className="inspector__hint">
           space play

@@ -609,6 +609,46 @@ body {
   color: #7c2a06;
 }
 
+.inspector__meta {
+  padding-top: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.inspector__meta-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 7px;
+  letter-spacing: 0.1em;
+  color: #5f655b;
+}
+
+.inspector__barcode {
+  height: 18px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    #161a15 0 1px,
+    transparent 1px 3px,
+    #161a15 3px 5px,
+    transparent 5px 6px,
+    #161a15 6px 7px,
+    transparent 7px 11px,
+    #161a15 11px 13px,
+    transparent 13px 16px
+  );
+  opacity: 0.72;
+}
+
+.inspector__serial {
+  font-family: var(--mono);
+  font-size: 7px;
+  letter-spacing: 0.12em;
+  color: #6b7266;
+}
+
 .inspector__foot {
   padding-top: 10px;
   border-top: 1px solid #161a15;
