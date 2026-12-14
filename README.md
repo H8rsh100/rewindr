@@ -108,3 +108,7 @@ TRACE_PATH=fixtures/loop_bad.json python -m pytest tests -q
 - The pytest template checks one rule per file: loop or forbidden tool.
 - Reduced motion turns the animations off through one global CSS rule. The paper still redraws while the run plays.
 - The screenshots in this repo come from a local dev server, not from the deployed site.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
