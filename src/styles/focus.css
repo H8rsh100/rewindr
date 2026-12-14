@@ -1,0 +1,20 @@
+/* Keyboard focus that stays visible on the putty panels */
+.key:focus-visible,
+.cassette:focus-visible,
+.knob:focus-visible,
+.soundtoggle:focus-visible,
+.btn:focus-visible,
+.testbtn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px #eef0e6, 0 0 0 8px #141713;
+  position: relative;
+  z-index: 5;
+}
+
+.inspector__body:focus-visible,
+.receipt__code:focus-visible,
+.tear:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
