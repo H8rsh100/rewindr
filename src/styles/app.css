@@ -1170,11 +1170,22 @@ body {
   body { overflow: auto; }
 
   .machine {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
     height: auto;
     min-height: 100dvh;
     grid-template-rows: auto auto auto auto;
     gap: 7px;
     padding: 7px;
+  }
+
+  .topdeck,
+  .workspace,
+  .paper-module,
+  .inspector {
+    min-width: 0;
+    max-width: 100%;
   }
 
   .topdeck {
@@ -1190,6 +1201,8 @@ body {
   .cassettes {
     order: 3;
     flex-basis: 100%;
+    min-width: 0;
+    max-width: 100%;
     overflow-x: auto;
     padding-bottom: 2px;
     scrollbar-width: none;
