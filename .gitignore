@@ -28,3 +28,6 @@ shots/
 
 # Python cache
 __pycache__/
+
+# Local tooling metadata
+.freebuff/
