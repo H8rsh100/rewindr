@@ -50,7 +50,8 @@ export function Inspector({ trace, index, onMakeTest }: Props) {
           <div className="field">
             <span className="field__key">Clock</span>
             <span className="field__val">
-              {formatSeconds(step.durationMs)} / {step.tokens.toLocaleString('en-US')} tok
+              {step.durationMs > 0 ? formatSeconds(step.durationMs) : 'unknown'} /{' '}
+              {step.tokens > 0 ? step.tokens.toLocaleString('en-US') + ' tok' : 'tokens unknown'}
             </span>
           </div>
 
@@ -81,7 +82,12 @@ export function Inspector({ trace, index, onMakeTest }: Props) {
       <div className="inspector__meta" aria-hidden="true">
         <hr className="rule-dashed" />
         <div className="inspector__meta-row">
-          <span>WINDOW {formatSeconds(trace.steps.reduce((sum, s) => sum + s.durationMs, 0))}</span>
+          <span>
+            WINDOW{' '}
+            {trace.steps.some((s) => s.durationMs > 0)
+              ? formatSeconds(trace.steps.reduce((sum, s) => sum + s.durationMs, 0))
+              : 'unknown'}
+          </span>
           <span>RATE {trace.steps.filter((s) => s.type === 'tool_call').length} CALLS</span>
           <span>SRC FR-01</span>
         </div>
