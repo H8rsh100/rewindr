@@ -167,35 +167,43 @@ export function PaperCanvas({ trace, posMs, playing, powered, onSeek, onScrub }:
         const tearX = box.x0 + (box.x1 - box.x0) * 0.55
         const left = tearX - paperLeft
         if (left < -70 || left > width + 70) return
-        const zig: Point[] = []
-        let y = 0
-        while (y <= height) {
-          zig.push({ x: left + (rand() - 0.5) * 16, y })
-          y += 9 + rand() * 6
-        }
+
         ctx.save()
         ctx.beginPath()
-        ctx.moveTo(left - 9, 0)
-        zig.forEach((p) => ctx.lineTo(p.x - 3, p.y))
-        ctx.lineTo(left - 9, height)
+        ctx.rect(0, 0, Math.max(0, penX), height)
+        ctx.clip()
+
+        // a narrow slit of orange showing through the torn sheet
+        const leftEdge: Point[] = []
+        const rightEdge: Point[] = []
+        let y = 0
+        while (y <= height) {
+          leftEdge.push({ x: left - 3 + rand() * 4, y })
+          rightEdge.push({ x: left + 3 + rand() * 4, y })
+          y += 7 + rand() * 8
+        }
+        ctx.beginPath()
+        leftEdge.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)))
+        for (let i = rightEdge.length - 1; i >= 0; i -= 1) {
+          const p = rightEdge[i]!
+          ctx.lineTo(p.x, p.y)
+        }
         ctx.closePath()
-        ctx.fillStyle = '#f7a071'
+        ctx.fillStyle = '#f08a55'
         ctx.fill()
         ctx.strokeStyle = ACCENT
         ctx.lineWidth = 1
         ctx.stroke()
-        ctx.restore()
 
-        // ink tear marks
-        ctx.save()
-        ctx.strokeStyle = ACCENT
-        ctx.lineWidth = 1.4
-        for (let i = 0; i < 5; i += 1) {
-          const sx = left + (rand() - 0.5) * 12
-          const sy = 20 + rand() * (height - 50)
+        // torn fibres either side of the slit
+        ctx.strokeStyle = 'rgba(255, 79, 0, 0.55)'
+        ctx.lineWidth = 1
+        for (let i = 0; i < 14; i += 1) {
+          const sy = (i / 14) * height + rand() * 12
+          const dir = i % 2 === 0 ? -1 : 1
           ctx.beginPath()
-          ctx.moveTo(sx, sy)
-          ctx.lineTo(sx + (rand() - 0.5) * 26, sy + rand() * 18)
+          ctx.moveTo(left + dir * 2, sy)
+          ctx.lineTo(left + dir * (5 + rand() * 9), sy + (rand() - 0.5) * 6)
           ctx.stroke()
         }
         ctx.restore()
@@ -230,8 +238,8 @@ export function PaperCanvas({ trace, posMs, playing, powered, onSeek, onScrub }:
           else ctx.lineTo(x, y)
         })
         ctx.stroke()
-        const gx = box.x0 - paperLeft + 4
-        const gy = baseY - maxAmp * 0.72 - 12
+        const gx = box.x0 - paperLeft + 2
+        const gy = baseY - (maxAmp * 0.72 + 46)
         ctx.strokeStyle = 'rgba(20, 23, 19, 0.5)'
         ctx.setLineDash([2, 3])
         ctx.strokeRect(gx, gy - 9, 26, 13)
