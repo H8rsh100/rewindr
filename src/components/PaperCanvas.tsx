@@ -168,10 +168,8 @@ export function PaperCanvas({ trace, posMs, playing, powered, onSeek, onScrub }:
         const left = tearX - paperLeft
         if (left < -70 || left > width + 70) return
 
+        // the rip is damage to the sheet itself, so it stays visible before the pen
         ctx.save()
-        ctx.beginPath()
-        ctx.rect(0, 0, Math.max(0, penX), height)
-        ctx.clip()
 
         // a narrow slit of orange showing through the torn sheet
         const leftEdge: Point[] = []
@@ -238,8 +236,8 @@ export function PaperCanvas({ trace, posMs, playing, powered, onSeek, onScrub }:
           else ctx.lineTo(x, y)
         })
         ctx.stroke()
-        const gx = box.x0 - paperLeft + 2
-        const gy = baseY - (maxAmp * 0.72 + 46)
+        const gx = box.x0 - paperLeft + 6
+        const gy = 30
         ctx.strokeStyle = 'rgba(20, 23, 19, 0.5)'
         ctx.setLineDash([2, 3])
         ctx.strokeRect(gx, gy - 9, 26, 13)
@@ -290,7 +288,7 @@ export function PaperCanvas({ trace, posMs, playing, powered, onSeek, onScrub }:
           ctx.save()
           ctx.strokeStyle = ACCENT
           ctx.lineWidth = 1.2
-          for (let k = 0; k < 4; k += 1) {
+          for (let k = 0; k < 2; k += 1) {
             const start = pts[Math.floor(rand() * pts.length)]
             if (!start) continue
             ctx.beginPath()
